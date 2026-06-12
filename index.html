@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Alex Rivera | Video Portfolio</title>
+  <!-- Google Fonts + Font Awesome -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+  <!-- Navigation & admin status -->
+  <div class="navbar glass-card">
+    <div class="logo">
+      <h1><i class="fas fa-video"></i> Aeswd</h1>
+    </div>
+    <div class="admin-status" id="adminStatusArea">
+      <span><i class="fas fa-lock"></i> Guest mode</span>
+      <button id="adminToggleBtn" class="btn-like"><i class="fas fa-key"></i> Admin panel</button>
+    </div>
+  </div>
+
+  <!-- Hero intro -->
+  <div class="hero glass-card">
+    <h2>VIDEOGRAPHY</h2>
+    <p>This is it</p>
+  </div>
+
+  <!-- About section -->
+  <div class="about glass-card">
+    <h3><i class="fas fa-user-astronaut"></i> About me</h3>
+    <p>Aku Abdul</p>
+  </div>
+
+  <!-- Gallery + admin toolbar -->
+  <div class="gallery-title">
+    <h2><i class="fas fa-film"></i> Featured projects</h2>
+    <div id="adminToolbar" style="display: none;" class="admin-toolbar">
+      <button id="addVideoBtn" class="btn-like"><i class="fas fa-plus-circle"></i> Add new video</button>
+      <button id="exitAdminBtn" class="btn-like btn-outline-danger"><i class="fas fa-sign-out-alt"></i> Exit admin</button>
+    </div>
+  </div>
+
+  <div id="videoGridContainer" class="video-grid">
+    <!-- dynamic video cards -->
+  </div>
+</div>
+
+<footer>
+  <p><i class="far fa-copyright"></i> Alex Rivera — Video Portfolio | Built with dynamic admin panel — add any video you worked on (YouTube or local files)</p>
+</footer>
+
+<!-- Modal for video playback -->
+<div id="videoModal" class="modal">
+  <div class="modal-content">
+    <div class="close-modal" id="closeModalBtn">&times;</div>
+    <div class="video-wrapper" id="modalVideoWrapper">
+      <!-- dynamic video player (iframe or video tag) will be inserted here by script.js -->
+    </div>
+  </div>
+</div>
+
+<!-- Modal for adding new video (admin only) - Updated with local file support -->
+<div id="addVideoModal" class="modal">
+  <div class="modal-content form-modal">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+      <h3><i class="fas fa-upload"></i> Add video project</h3>
+      <button id="closeAddModalBtn" style="background:none; border:none; font-size:1.5rem; color:white;">&times;</button>
+    </div>
+    <form id="newVideoForm">
+      <div class="form-group">
+        <label>Title *</label>
+        <input type="text" id="videoTitle" placeholder="e.g., 'Rebirth - Short Film'" required>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="videoDesc" rows="2" placeholder="Describe your role / story behind the video..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Video source type</label>
+        <select id="videoTypeSelect" onchange="onVideoTypeChange()">
+          <option value="youtube">YouTube (online)</option>
+          <option value="local">Local video file</option>
+        </select>
+      </div>
+      <div id="youtubeUrlGroup" class="form-group">
+        <label>YouTube URL *</label>
+        <input type="url" id="videoUrl" placeholder="https://www.youtube.com/watch?v=... or https://youtu.be/...">
+        <small style="color:#7e8aa8;">Supports youtube.com/watch?v= or youtu.be/ links</small>
+      </div>
+      <div id="localPathGroup" class="form-group" style="display: none;">
+        <label>Local video file path *</label>
+        <input type="text" id="localVideoPath" placeholder="videos/my-project.mp4">
+        <small style="color:#7e8aa8;">Place your .mp4/.webm file inside a folder named 'videos' (next to index.html) and type its relative path.</small>
+      </div>
+      <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+        <button type="button" id="cancelAddBtn" class="btn-like btn-outline-danger">Cancel</button>
+        <button type="submit" class="btn-like">➕ Add to portfolio</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
